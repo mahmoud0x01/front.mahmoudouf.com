@@ -5,6 +5,7 @@ import '@fontsource-variable/space-grotesk/wght.css';
 import '@fontsource-variable/inter/wght.css';
 import { ProjectMotion, TeamReveal } from './MotionDemos';
 import BlurText from './BlurText';
+import CountUp from './CountUp';
 import './style.css';
 
 const art = (file) => `${import.meta.env.BASE_URL}art/${file}`;
@@ -131,8 +132,8 @@ function Portfolio() {
         <h2 id="about-title">What I design<br />and build <Decoration file="capability-smile" /></h2>
         <div className="capabilities">
           <div className="figures">
-            <p><strong>5+</strong><span>Years practicing software development</span></p>
-            <p><strong>3</strong><span>Selected projects</span></p>
+            <p><strong>{reduced ? "5+" : <CountUp to={5} suffix="+" duration={0.8} />}</strong><span>Years practicing software development</span></p>
+            <p><strong>{reduced ? "3" : <CountUp to={3} duration={0.65} />}</strong><span>Selected projects</span></p>
           </div>
           <div className="capability-grid">
             {capabilities.map(([icon, title, description]) => <article className="capability" key={title}>
