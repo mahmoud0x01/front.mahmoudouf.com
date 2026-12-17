@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.figma-reference/
+.DS_Store
