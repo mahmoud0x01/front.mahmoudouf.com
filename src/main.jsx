@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { MotionConfig, useReducedMotion } from 'motion/react';
 import '@fontsource-variable/space-grotesk/wght.css';
 import '@fontsource-variable/inter/wght.css';
-import { ProjectMotion, TeamReveal } from './MotionDemos';
+import { ProjectPreview, TeamReveal } from './PortfolioMotion';
 import BlurText from './BlurText';
 import CountUp from './CountUp';
 import './style.css';
@@ -63,12 +63,12 @@ function Brand() {
   </a>;
 }
 
-function Project({ project }) {
+function Project({ project, paused }) {
   const { label, image, alt, description, stack, url } = project;
   return <article className="project">
     <Decoration className="project-border" file="project-frame" />
     <a className="project-link" href={url}>
-      <img className={`project-image ${image === 'coffee.jpg' ? 'coffee-image' : ''}`} src={art(image)} alt={alt} loading="lazy" />
+      <ProjectPreview image={image} alt={alt} paused={paused} />
       <div className="project-text">
         <h3>{label}</h3>
         <p>{description}</p>
@@ -82,6 +82,7 @@ function Project({ project }) {
 function Portfolio() {
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [projectsPaused, setProjectsPaused] = useState(false);
 
   return <MotionConfig reducedMotion="user">
     <a className="skip-link" href="#main">Skip to content</a>
@@ -153,23 +154,21 @@ function Portfolio() {
           </h2>
           <Decoration file="underline" />
         </div>
-        <div className="project-grid">
-          {projects.map((project) => <Project key={project.label} project={project} />)}
-          <article className="project motion-project">
-            <Decoration className="project-border" file="project-frame" />
-            <ProjectMotion />
-            <div className="project-text"><h3>Motion study</h3><p>A Figma animation running in the browser.</p><span>8-second loop · Motion</span></div>
-          </article>
+        <div className="project-grid" id="project-grid">
+          {projects.map((project) => <Project key={project.label} project={project} paused={projectsPaused} />)}
         </div>
+        {!reduced && (
+          <button className="project-motion-control" type="button" aria-controls="project-grid" onClick={() => setProjectsPaused(!projectsPaused)}>
+            {projectsPaused ? 'Resume project animations' : 'Pause project animations'}
+          </button>
+        )}
       </section>
 
-      <section className="team container" aria-labelledby="team-title">
-        <div className="team-copy">
+      <section className="team container" id="team" aria-labelledby="team-title">
+        <TeamReveal>
           <h2 id="team-title">Meet my team</h2>
-          <Decoration file="team-doodle" />
-          <p>Me, Claude Code, Codex, five years of practice, and a steady supply of coffee.</p>
-        </div>
-        <TeamReveal />
+        </TeamReveal>
+        <p className="team-caption">Me, Claude Code, Codex, 5+ years of practicing software development, and coffee.</p>
       </section>
 
       <section className="contact container" id="contact" aria-labelledby="contact-title">
