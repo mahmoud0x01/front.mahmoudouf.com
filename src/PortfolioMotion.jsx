@@ -1,9 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { motion, useAnimate, useInView, usePageInView, useReducedMotion } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useInView, useReducedMotion } from 'motion/react';
 import references from './figma-motion.json';
 
 const artwork = (file) => `${import.meta.env.BASE_URL}art/${file}`;
-const crops = [46, 26, 67, 12, 81, 38, 59, 91];
 
 const team = [
   { image: 'mahmoud.webp' },
@@ -20,57 +19,32 @@ function trackTransition(track, duration) {
   return { duration, times: track.times, ease: track.ease };
 }
 
-export function ProjectPreview({ image, alt, paused }) {
-  const [scope, animate] = useAnimate();
-  const playback = useRef([]);
-  const visible = useInView(scope, { amount: 0.2 });
-  const pageVisible = usePageInView();
+// With the whole section as one subject, use the first card's complete lift and return.
+const sectionTrack = references.cards.nodes[0].y;
+const liftWindow = sectionTrack.times[2];
+const sectionLift = sectionTrack.values.slice(0, 3).map(value => value / sectionTrack.values[1]);
+const sectionTransition = {
+  duration: references.cards.duration * liftWindow,
+  times: sectionTrack.times.slice(0, 3).map(time => time / liftWindow),
+  ease: sectionTrack.ease.slice(0, 2),
+};
+
+export function PortfolioSectionMotion({ children }) {
+  const section = useRef(null);
+  const visible = useInView(section, { once: true, margin: '0px 0px -100px 0px' });
   const reduced = useReducedMotion();
 
-  useEffect(() => {
-    if (reduced) return;
-
-    const clips = references.cards.nodes.map(({ id, y }) => animate(
-      `[data-motion-for="${id}"]`,
-      { '--track-y': y.values },
-      { ...trackTransition(y, references.cards.duration), repeat: Infinity, autoplay: false },
-    ));
-    playback.current = clips;
-
-    return () => {
-      for (const clip of clips) clip.cancel();
-      playback.current = [];
-    };
-  }, [animate, reduced]);
-
-  useEffect(() => {
-    const running = visible && pageVisible && !paused;
-    for (const clip of playback.current) {
-      if (running) clip.play();
-      else clip.pause();
-    }
-  }, [visible, pageVisible, paused, reduced]);
-
   return (
-    <div className="project-preview" ref={scope} data-motion-visible={visible && !reduced}>
-      <img className="project-image" src={artwork(image)} alt={alt} loading="lazy" />
-      {!reduced && (
-        <div className="card-stage" aria-hidden="true">
-          <div className="card-space">
-            {references.cards.nodes.map(({ id, depth }, index) => (
-              <div
-                className="preview-card"
-                key={id}
-                data-motion-for={id}
-                style={{ '--depth': depth, '--crop': `${crops[index]}%` }}
-              >
-                <img src={artwork(image)} alt="" loading="lazy" draggable="false" />
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+    <section className="work container" id="work" ref={section} aria-labelledby="work-title">
+      <motion.div
+        className="work-stage"
+        initial={false}
+        animate={{ '--section-lift': visible && !reduced ? sectionLift : 0 }}
+        transition={{ '--section-lift': sectionTransition }}
+      >
+        {children}
+      </motion.div>
+    </section>
   );
 }
 

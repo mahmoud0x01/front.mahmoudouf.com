@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { MotionConfig, useReducedMotion } from 'motion/react';
 import '@fontsource-variable/space-grotesk/wght.css';
 import '@fontsource-variable/inter/wght.css';
-import { ProjectPreview, TeamReveal } from './PortfolioMotion';
+import { PortfolioSectionMotion, TeamReveal } from './PortfolioMotion';
 import BlurText from './BlurText';
 import CountUp from './CountUp';
 import './style.css';
@@ -63,12 +63,12 @@ function Brand() {
   </a>;
 }
 
-function Project({ project, paused }) {
+function Project({ project }) {
   const { label, image, alt, description, stack, url } = project;
   return <article className="project">
     <Decoration className="project-border" file="project-frame" />
     <a className="project-link" href={url}>
-      <ProjectPreview image={image} alt={alt} paused={paused} />
+      <img className={`project-image ${image === "coffee.jpg" ? "coffee-image" : ""}`} src={art(image)} alt={alt} loading="lazy" />
       <div className="project-text">
         <h3>{label}</h3>
         <p>{description}</p>
@@ -82,7 +82,6 @@ function Project({ project, paused }) {
 function Portfolio() {
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [projectsPaused, setProjectsPaused] = useState(false);
 
   return <MotionConfig reducedMotion="user">
     <a className="skip-link" href="#main">Skip to content</a>
@@ -147,7 +146,7 @@ function Portfolio() {
         </div>
       </section>
 
-      <section className="work container" id="work" aria-labelledby="work-title">
+      <PortfolioSectionMotion>
         <div className="work-heading">
           <h2 id="work-title">
             {reduced ? 'My portfolio' : <BlurText text="My portfolio" animateBy="words" delay={100} className="work-title-text" />}
@@ -155,14 +154,9 @@ function Portfolio() {
           <Decoration file="underline" />
         </div>
         <div className="project-grid" id="project-grid">
-          {projects.map((project) => <Project key={project.label} project={project} paused={projectsPaused} />)}
+          {projects.map((project) => <Project key={project.label} project={project} />)}
         </div>
-        {!reduced && (
-          <button className="project-motion-control" type="button" aria-controls="project-grid" onClick={() => setProjectsPaused(!projectsPaused)}>
-            {projectsPaused ? 'Resume project animations' : 'Pause project animations'}
-          </button>
-        )}
-      </section>
+      </PortfolioSectionMotion>
 
       <section className="team container" id="team" aria-labelledby="team-title">
         <TeamReveal>

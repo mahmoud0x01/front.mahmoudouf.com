@@ -156,6 +156,12 @@ section[id] { scroll-margin-top: 24px; }
 .capability a:hover { text-decoration: underline; text-underline-offset: .17em; }
 
 .work { padding-top: calc(96 * var(--u)); }
+.work-stage {
+  --lift-distance: clamp(24px, 5vw, 68px);
+  --lift-angle: -3deg;
+  transform-origin: center top;
+  transform: perspective(2400px) translateY(calc(-1 * var(--section-lift, 0) * var(--lift-distance))) rotateX(calc(var(--section-lift, 0) * var(--lift-angle)));
+}
 .work-heading { display: grid; justify-items: center; margin-bottom: calc(78 * var(--u)); }
 .work-heading h2 { font-size: clamp(38px, calc(80 * var(--u)), 80px); font-weight: 500; letter-spacing: -.044em; line-height: 1.05; }
 .work-title-text { display: flex; justify-content: center; margin: 0; }
@@ -171,72 +177,22 @@ section[id] { scroll-margin-top: 24px; }
 .project:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc((100% - 87 * var(--u)) / 2); justify-self: center; padding: 2.5% 3.5% 3%; }
 .project-border { position: absolute; inset: -3% -3.25%; width: 106.5%; height: 106%; max-width: none; pointer-events: none; }
 .project-link { position: relative; display: block; height: 100%; }
-.project-preview {
-  position: relative;
+.project-image {
   width: 100%;
   aspect-ratio: 1.62;
-  overflow: hidden;
-  container-type: inline-size;
-  isolation: isolate;
   border: max(2px, calc(4 * var(--u))) solid #111;
   background: #eeeadb;
+  object-fit: cover;
+  object-position: center 28%;
+  transition: filter .18s;
 }
-.project-image { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; transition: filter .25s; }
-.project-preview[data-motion-visible="true"] .project-image { filter: blur(2px) saturate(.74); }
+.coffee-image { object-position: center 46%; }
 .project-link:hover .project-image { filter: brightness(1.08); }
 .project-text { padding-block: .85em .15em; padding-inline-end: 13%; font-size: clamp(15px, calc(23 * var(--u)), 23px); }
 .project-text h3 { font-size: clamp(19px, calc(35 * var(--u)), 35px); line-height: 1.02; margin-bottom: .27em; letter-spacing: -.025em; }
 .project-text p { line-height: 1.22; margin-bottom: .35em; overflow-wrap: break-word; }
 .project-text span { font-size: .76em; }
 .project-arrow { position: absolute; width: 9%; right: 1%; top: 73%; }
-
-.card-stage {
-  position: absolute;
-  width: 100%;
-  aspect-ratio: 1;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #fefff0d9;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .22s ease;
-  --card-u: calc(100cqw / 1576);
-}
-.project-preview[data-motion-visible="true"] .card-stage { opacity: 1; }
-.card-space {
-  position: absolute;
-  width: calc(1558.902 * var(--card-u));
-  aspect-ratio: 1;
-  left: calc(50% - 331.55 * var(--card-u));
-  top: calc(50% + 165.45 * var(--card-u));
-  transform: translate(-50%, -50%) rotateX(-20.257deg) rotateY(-40.855deg) rotateZ(-1.192deg);
-  transform-style: preserve-3d;
-}
-.preview-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(403.4466857910156 * var(--card-u));
-  height: calc(504.4671630859375 * var(--card-u));
-  transform: translate(-50%, -50%) translateY(calc(var(--track-y, 0) * var(--card-u))) translateZ(calc(var(--depth) * var(--card-u)));
-  border-radius: calc(30.497 * var(--card-u));
-  background: #fbfbf3;
-  border: 1px solid #171717;
-  box-shadow: 0 3px 8px #15151035;
-  padding: calc(22 * var(--card-u));
-  overflow: hidden;
-}
-.preview-card img { width: 100%; height: 100%; object-fit: cover; object-position: var(--crop) 45%; border-radius: calc(16.519 * var(--card-u)); }
-.project-motion-control {
-  display: block;
-  margin: 28px auto 0;
-  padding: 5px 8px;
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-  font-size: 14px;
-}
 
 .team {
   display: grid;
@@ -347,6 +303,7 @@ section[id] { scroll-margin-top: 24px; }
   .capability p { font-size: 16px; max-width: 28ch; }
   .capability a { font-size: 18px; }
   .work { padding-top: 55px; }
+  .work-stage { --lift-angle: 0deg; }
   .work-heading { margin-bottom: 39px; }
   .work-heading h2 { font-size: clamp(37px, 10vw, 59px); }
   .work-heading img { width: 40%; margin-left: 5em; }
@@ -393,5 +350,6 @@ section[id] { scroll-margin-top: 24px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .work-stage { transform: none; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
