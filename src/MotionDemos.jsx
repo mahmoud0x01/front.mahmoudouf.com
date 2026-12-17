@@ -20,7 +20,7 @@ const team = [
   { text: 'Claude\nCode', label: 'Claude Code', color: '#f6ba9b' },
   { text: 'Codex', label: 'Codex', color: '#c9c6ff' },
   { text: '5+', label: '5+ years of practicing software development', color: '#ffdc58' },
-  { image: 'coffee.jpg', label: 'Coffee' },
+  { image: 'coffee-cup.webp', label: 'Coffee' },
   { text: 'Figma', label: 'Figma', color: '#f7bdf5' },
   { text: 'React', label: 'React', color: '#bae6ff' },
   { text: 'TS', label: 'TypeScript', color: '#c9ec9c' },
